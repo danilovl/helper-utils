@@ -25,7 +25,8 @@ final class DateHelperTest extends TestCase
     public function testParseWithTimezone(): void
     {
         $date = DateHelper::parse('2026-04-25 12:00:00', null, 'Europe/Prague');
-        self::assertSame('Europe/Prague', $date->getTimezone()->getName());
+        $name = $date->getTimezone()->getName();
+        self::assertSame('Europe/Prague', $name);
     }
 
     public function testParseInvalidThrows(): void
@@ -52,15 +53,24 @@ final class DateHelperTest extends TestCase
 
     public function testParseFlexibleFormats(): void
     {
-        self::assertSame('2026-04-25', DateHelper::parseFlexible('2026-04-25')->format('Y-m-d'));
-        self::assertSame('2026-04-25', DateHelper::parseFlexible('25.04.2026')->format('Y-m-d'));
-        self::assertSame('2026-04-25', DateHelper::parseFlexible('25/04/2026')->format('Y-m-d'));
-        self::assertSame('2026-04-25 12:30:00', DateHelper::parseFlexible('2026-04-25 12:30:00')->format('Y-m-d H:i:s'));
-        self::assertSame('2026-04-25 12:30:00', DateHelper::parseFlexible('2026-04-25T12:30:00')->format('Y-m-d H:i:s'));
-        self::assertSame('2026-04-25 12:30:00', DateHelper::parseFlexible('25.04.2026 12:30:00')->format('Y-m-d H:i:s'));
-        self::assertSame('2026-04-25', DateHelper::parseFlexible('2026/04/25')->format('Y-m-d'));
-        self::assertSame('2026-04-25', DateHelper::parseFlexible('2026.04.25')->format('Y-m-d'));
-        self::assertSame('2026-04-25 12:30', DateHelper::parseFlexible('2026-04-25 12:30')->format('Y-m-d H:i'));
+        $parseFlexible = DateHelper::parseFlexible('2026-04-25')->format('Y-m-d');
+        self::assertSame('2026-04-25', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('25.04.2026')->format('Y-m-d');
+        self::assertSame('2026-04-25', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('25/04/2026')->format('Y-m-d');
+        self::assertSame('2026-04-25', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('2026-04-25 12:30:00')->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-25 12:30:00', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('2026-04-25T12:30:00')->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-25 12:30:00', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('25.04.2026 12:30:00')->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-25 12:30:00', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('2026/04/25')->format('Y-m-d');
+        self::assertSame('2026-04-25', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('2026.04.25')->format('Y-m-d');
+        self::assertSame('2026-04-25', $parseFlexible);
+        $parseFlexible = DateHelper::parseFlexible('2026-04-25 12:30')->format('Y-m-d H:i');
+        self::assertSame('2026-04-25 12:30', $parseFlexible);
     }
 
     public function testParseFlexibleThrows(): void
@@ -146,45 +156,59 @@ final class DateHelperTest extends TestCase
     public function testStartEndOfDay(): void
     {
         $date = new DateTimeImmutable('2026-04-25 14:30:45');
-        self::assertSame('2026-04-25 00:00:00', DateHelper::startOfDay($date)->format('Y-m-d H:i:s'));
-        self::assertSame('2026-04-25 23:59:59', DateHelper::endOfDay($date)->format('Y-m-d H:i:s'));
+        $startOfDay = DateHelper::startOfDay($date)->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-25 00:00:00', $startOfDay);
+        $endOfDay = DateHelper::endOfDay($date)->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-25 23:59:59', $endOfDay);
     }
 
     public function testStartEndOfWeekMonday(): void
     {
-        $wed = new DateTimeImmutable('2026-04-22 14:30:00'); // Wednesday
-        self::assertSame('2026-04-20', DateHelper::startOfWeek($wed)->format('Y-m-d'));
-        self::assertSame('2026-04-26', DateHelper::endOfWeek($wed)->format('Y-m-d'));
+        $wed = new DateTimeImmutable('2026-04-22 14:30:00');
+        $startOfWeek = DateHelper::startOfWeek($wed)->format('Y-m-d'); // Wednesday
+        self::assertSame('2026-04-20', $startOfWeek);
+        $endOfWeek = DateHelper::endOfWeek($wed)->format('Y-m-d');
+        self::assertSame('2026-04-26', $endOfWeek);
     }
 
     public function testStartEndOfWeekSunday(): void
     {
         $wed = new DateTimeImmutable('2026-04-22');
-        self::assertSame('2026-04-19', DateHelper::startOfWeek($wed, 'sunday')->format('Y-m-d'));
-        self::assertSame('2026-04-25', DateHelper::endOfWeek($wed, 'sunday')->format('Y-m-d'));
+        $startOfWeek = DateHelper::startOfWeek($wed, 'sunday')->format('Y-m-d');
+        self::assertSame('2026-04-19', $startOfWeek);
+        $endOfWeek = DateHelper::endOfWeek($wed, 'sunday')->format('Y-m-d');
+        self::assertSame('2026-04-25', $endOfWeek);
     }
 
     public function testStartEndOfMonth(): void
     {
         $date = new DateTimeImmutable('2026-04-15 12:00:00');
-        self::assertSame('2026-04-01 00:00:00', DateHelper::startOfMonth($date)->format('Y-m-d H:i:s'));
-        self::assertSame('2026-04-30 23:59:59', DateHelper::endOfMonth($date)->format('Y-m-d H:i:s'));
+        $startOfMonth = DateHelper::startOfMonth($date)->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-01 00:00:00', $startOfMonth);
+        $endOfMonth = DateHelper::endOfMonth($date)->format('Y-m-d H:i:s');
+        self::assertSame('2026-04-30 23:59:59', $endOfMonth);
     }
 
     public function testStartEndOfYear(): void
     {
         $date = new DateTimeImmutable('2026-04-15');
-        self::assertSame('2026-01-01', DateHelper::startOfYear($date)->format('Y-m-d'));
-        self::assertSame('2026-12-31', DateHelper::endOfYear($date)->format('Y-m-d'));
+        $startOfYear = DateHelper::startOfYear($date)->format('Y-m-d');
+        self::assertSame('2026-01-01', $startOfYear);
+        $endOfYear = DateHelper::endOfYear($date)->format('Y-m-d');
+        self::assertSame('2026-12-31', $endOfYear);
     }
 
     public function testNavigation(): void
     {
         $date = new DateTimeImmutable('2026-04-25');
-        self::assertSame('2026-05-02', DateHelper::nextWeek($date)->format('Y-m-d'));
-        self::assertSame('2026-04-18', DateHelper::previousWeek($date)->format('Y-m-d'));
-        self::assertSame('2026-05-25', DateHelper::nextMonth($date)->format('Y-m-d'));
-        self::assertSame('2026-03-25', DateHelper::previousMonth($date)->format('Y-m-d'));
+        $nextWeek = DateHelper::nextWeek($date)->format('Y-m-d');
+        self::assertSame('2026-05-02', $nextWeek);
+        $previousWeek = DateHelper::previousWeek($date)->format('Y-m-d');
+        self::assertSame('2026-04-18', $previousWeek);
+        $nextMonth = DateHelper::nextMonth($date)->format('Y-m-d');
+        self::assertSame('2026-05-25', $nextMonth);
+        $previousMonth = DateHelper::previousMonth($date)->format('Y-m-d');
+        self::assertSame('2026-03-25', $previousMonth);
     }
 
     public function testDiffMethods(): void

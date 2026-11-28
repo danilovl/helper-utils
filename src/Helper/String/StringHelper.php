@@ -25,8 +25,9 @@ final class StringHelper
         if (count($parts) <= $words) {
             return $value;
         }
+        $slice = array_slice($parts, 0, $words);
 
-        return implode(' ', array_slice($parts, 0, $words)) . $suffix;
+        return implode(' ', $slice) . $suffix;
     }
 
     public static function startsWith(string $haystack, string $needle): bool
@@ -57,7 +58,8 @@ final class StringHelper
     public static function containsAny(string $haystack, array $needles): bool
     {
         foreach ($needles as $needle) {
-            if (self::contains($haystack, $needle)) {
+            $contains = self::contains($haystack, $needle);
+            if ($contains) {
                 return true;
             }
         }
@@ -128,7 +130,8 @@ final class StringHelper
         $max = mb_strlen($chars) - 1;
         $result = '';
         for ($i = 0; $i < $length; $i++) {
-            $result .= $chars[random_int(0, $max)];
+            $randomInt = random_int(0, $max);
+            $result .= $chars[$randomInt];
         }
 
         return $result;
@@ -197,8 +200,9 @@ final class StringHelper
     public static function reverse(string $value): string
     {
         $chars = mb_str_split($value);
+        $reversed = array_reverse($chars);
 
-        return implode('', array_reverse($chars));
+        return implode('', $reversed);
     }
 
     public static function length(string $value): int

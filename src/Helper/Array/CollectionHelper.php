@@ -62,7 +62,8 @@ final class CollectionHelper
     {
         $result = [];
         foreach ($a as $item) {
-            if (!$b->contains($item)) {
+            $contains = $b->contains($item);
+            if (!$contains) {
                 $result[] = $item;
             }
         }

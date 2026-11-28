@@ -76,6 +76,8 @@ final class MoneyHelper
 
     private static function getExponent(string $currency): int
     {
-        return self::CURRENCY_EXPONENT[mb_strtoupper($currency)] ?? 2;
+        $mbStrtoupper = mb_strtoupper($currency);
+
+        return self::CURRENCY_EXPONENT[$mbStrtoupper] ?? 2;
     }
 }

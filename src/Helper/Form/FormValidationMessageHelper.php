@@ -14,7 +14,8 @@ final class FormValidationMessageHelper
     {
         $messages = [];
         foreach ($form->getErrors() as $error) {
-            $messages[$form->getName()][] = $error->getMessage();
+            $name = $form->getName();
+            $messages[$name][] = $error->getMessage();
         }
 
         foreach ($form->all() as $child) {
@@ -36,7 +37,8 @@ final class FormValidationMessageHelper
     public static function getFlatErrorMessages(FormInterface $form): array
     {
         $flat = [];
-        foreach ($form->getErrors(true) as $error) {
+        $errors = $form->getErrors(true);
+        foreach ($errors as $error) {
             $flat[] = $error->getMessage();
         }
 

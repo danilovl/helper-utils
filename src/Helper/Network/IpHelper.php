@@ -44,7 +44,8 @@ final class IpHelper
 
     public static function isPrivate(string $ip): bool
     {
-        if (!self::isValid($ip)) {
+        $isValid = self::isValid($ip);
+        if (!$isValid) {
             return false;
         }
 
@@ -58,10 +59,12 @@ final class IpHelper
 
     public static function isLoopback(string $ip): bool
     {
-        if (!self::isValid($ip)) {
+        $isValid = self::isValid($ip);
+        if (!$isValid) {
             return false;
         }
-        if (self::isIpv4($ip)) {
+        $isIpv4 = self::isIpv4($ip);
+        if ($isIpv4) {
             return self::isIpInRange($ip, '127.0.0.0/8');
         }
 
@@ -70,8 +73,11 @@ final class IpHelper
 
     public static function anonymize(string $ip): string
     {
-        if (!self::isValid($ip)) {
-            throw new InvalidIpException(sprintf('Invalid IP "%s".', $ip));
+        $isValid = self::isValid($ip);
+        if (!$isValid) {
+            $message = sprintf('Invalid IP "%s".', $ip);
+
+            throw new InvalidIpException($message);
         }
 
         return IpUtils::anonymize($ip);
@@ -79,13 +85,18 @@ final class IpHelper
 
     public static function ipv4ToLong(string $ip): int
     {
-        if (!self::isIpv4($ip)) {
-            throw new InvalidIpException(sprintf('Not an IPv4 address: "%s".', $ip));
+        $isIpv4 = self::isIpv4($ip);
+        if (!$isIpv4) {
+            $message = sprintf('Not an IPv4 address: "%s".', $ip);
+
+            throw new InvalidIpException($message);
         }
 
         $long = ip2long($ip);
         if ($long === false) {
-            throw new InvalidIpException(sprintf('Cannot convert "%s" to long.', $ip));
+            $message = sprintf('Cannot convert "%s" to long.', $ip);
+
+            throw new InvalidIpException($message);
         }
 
         return $long;

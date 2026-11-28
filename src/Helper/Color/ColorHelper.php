@@ -24,7 +24,9 @@ final class ColorHelper
     {
         foreach ([$r, $g, $b] as $component) {
             if ($component < 0 || $component > 255) {
-                throw new HelperException(sprintf('RGB component "%d" out of range 0-255.', $component));
+                $message = sprintf('RGB component "%d" out of range 0-255.', $component);
+
+                throw new HelperException($message);
             }
         }
 
@@ -105,7 +107,9 @@ final class ColorHelper
             $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
         }
         if (!preg_match('~^[a-f0-9]{6}$~', $hex)) {
-            throw new HelperException(sprintf('Invalid hex color "%s".', $hex));
+            $message = sprintf('Invalid hex color "%s".', $hex);
+
+            throw new HelperException($message);
         }
 
         return $hex;

@@ -24,7 +24,9 @@ final class HashHelper
     public static function hash(string $value, string $algorithm = 'sha256'): string
     {
         if (!in_array($algorithm, hash_algos(), true)) {
-            throw new HelperException(sprintf('Unknown hash algorithm "%s".', $algorithm));
+            $message = sprintf('Unknown hash algorithm "%s".', $algorithm);
+
+            throw new HelperException($message);
         }
 
         return hash($algorithm, $value);
@@ -33,12 +35,16 @@ final class HashHelper
     public static function fileHash(string $path, string $algorithm = 'sha256'): string
     {
         if (!is_file($path)) {
-            throw new HelperException(sprintf('File "%s" does not exist.', $path));
+            $message = sprintf('File "%s" does not exist.', $path);
+
+            throw new HelperException($message);
         }
 
         $result = @hash_file($algorithm, $path);
         if ($result === false) {
-            throw new HelperException(sprintf('Failed to hash file "%s".', $path));
+            $message = sprintf('Failed to hash file "%s".', $path);
+
+            throw new HelperException($message);
         }
 
         return $result;

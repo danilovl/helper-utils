@@ -17,7 +17,8 @@ final class PathHelper
                 $cleaned[] = mb_trim($segment, '/');
             }
         }
-        $result = implode('/', array_filter($cleaned, static fn (string $s): bool => $s !== ''));
+        $filtered = array_filter($cleaned, static fn (string $s): bool => $s !== '');
+        $result = implode('/', $filtered);
 
         if (count($segments) > 0 && str_starts_with(str_replace('\\', '/', $segments[0]), '/')) {
             $result = '/' . mb_ltrim($result, '/');

@@ -14,18 +14,23 @@ final class ObjectHelper
         $reflection = new ReflectionClass($object);
         $result = [];
         foreach ($reflection->getProperties() as $property) {
-            if (!$property->isInitialized($object)) {
-                $result[$property->getName()] = null;
+            $isInitialized = $property->isInitialized($object);
+            if (!$isInitialized) {
+                $name = $property->getName();
+                $result[$name] = null;
 
                 continue;
             }
             $value = $property->getValue($object);
             if ($deep && is_object($value)) {
-                $result[$property->getName()] = self::toArray($value, true);
+                $name = $property->getName();
+                $result[$name] = self::toArray($value, true);
             } elseif ($deep && is_array($value)) {
-                $result[$property->getName()] = self::arrayDeep($value);
+                $name = $property->getName();
+                $result[$name] = self::arrayDeep($value);
             } else {
-                $result[$property->getName()] = $value;
+                $name = $property->getName();
+                $result[$name] = $value;
             }
         }
 
@@ -46,7 +51,8 @@ final class ObjectHelper
         foreach ($data as $key => $value) {
             $current = $reflection;
             while ($current !== false) {
-                if ($current->hasProperty($key)) {
+                $hasProperty = $current->hasProperty($key);
+                if ($hasProperty) {
                     $prop = $current->getProperty($key);
                     $prop->setValue($instance, $value);
 

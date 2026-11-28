@@ -11,7 +11,8 @@ final class BusinessDayHelper
      */
     public static function isBusinessDay(DateTimeImmutable $date, array $holidays = []): bool
     {
-        if (DateHelper::isWeekend($date)) {
+        $isWeekend = DateHelper::isWeekend($date);
+        if ($isWeekend) {
             return false;
         }
 
@@ -44,7 +45,8 @@ final class BusinessDayHelper
 
         while ($remaining > 0) {
             $result = $result->modify($direction);
-            if (self::isBusinessDay($result, $holidays)) {
+            $isBusinessDay = self::isBusinessDay($result, $holidays);
+            if ($isBusinessDay) {
                 $remaining--;
             }
         }
@@ -78,7 +80,8 @@ final class BusinessDayHelper
 
         while ($current < $end) {
             $current = $current->modify('+1 day');
-            if (self::isBusinessDay($current, $holidays)) {
+            $isBusinessDay = self::isBusinessDay($current, $holidays);
+            if ($isBusinessDay) {
                 $count++;
             }
         }

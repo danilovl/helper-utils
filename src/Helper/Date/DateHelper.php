@@ -32,7 +32,9 @@ final class DateHelper
         if ($format !== null) {
             $date = DateTimeImmutable::createFromFormat($format, $value, $tz);
             if ($date === false) {
-                throw new InvalidDateException(sprintf('Cannot parse "%s" with format "%s".', $value, $format));
+                $message = sprintf('Cannot parse "%s" with format "%s".', $value, $format);
+
+                throw new InvalidDateException($message);
             }
 
             return $date;
@@ -41,7 +43,9 @@ final class DateHelper
         try {
             return new DateTimeImmutable($value, $tz);
         } catch (Exception $e) {
-            throw new InvalidDateException(sprintf('Cannot parse date string "%s".', $value), 0, $e);
+            $message = sprintf('Cannot parse date string "%s".', $value);
+
+            throw new InvalidDateException($message, 0, $e);
         }
     }
 
@@ -66,7 +70,9 @@ final class DateHelper
         try {
             return new DateTimeImmutable($value);
         } catch (Exception $e) {
-            throw new InvalidDateException(sprintf('Cannot flexibly parse date "%s".', $value), 0, $e);
+            $message = sprintf('Cannot flexibly parse date "%s".', $value);
+
+            throw new InvalidDateException($message, 0, $e);
         }
     }
 
@@ -152,13 +158,16 @@ final class DateHelper
         $weekStart = mb_strtolower($weekStart);
         $dow = (int) $date->format('N'); // 1=Mon, 7=Sun
         $offset = $weekStart === 'sunday' ? ($dow % 7) : ($dow - 1);
+        $modifier = sprintf('-%d days', $offset);
 
-        return self::startOfDay($date)->modify(sprintf('-%d days', $offset));
+        return self::startOfDay($date)->modify($modifier);
     }
 
     public static function endOfWeek(DateTimeImmutable $date, string $weekStart = 'monday'): DateTimeImmutable
     {
-        return self::endOfDay(self::startOfWeek($date, $weekStart)->modify('+6 days'));
+        $startOfWeek = self::startOfWeek($date, $weekStart)->modify('+6 days');
+
+        return self::endOfDay($startOfWeek);
     }
 
     public static function startOfMonth(DateTimeImmutable $date): DateTimeImmutable

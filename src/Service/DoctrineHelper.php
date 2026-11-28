@@ -18,7 +18,9 @@ final readonly class DoctrineHelper
     {
         $manager = $this->registry->getManagerForClass($class);
         if (!$manager instanceof EntityManagerInterface) {
-            throw new HelperException(sprintf('No EntityManager found for class "%s".', $class));
+            $message = sprintf('No EntityManager found for class "%s".', $class);
+
+            throw new HelperException($message);
         }
 
         return $manager;
@@ -51,7 +53,9 @@ final readonly class DoctrineHelper
     {
         $fields = $this->getMetadata($class)->getIdentifierFieldNames();
         if ($fields === []) {
-            throw new HelperException(sprintf('Class "%s" has no identifier field.', $class));
+            $message = sprintf('Class "%s" has no identifier field.', $class);
+
+            throw new HelperException($message);
         }
 
         return $fields[0];
@@ -61,7 +65,9 @@ final readonly class DoctrineHelper
     {
         $manager = $this->registry->getManagerForClass($entity::class);
         if (!$manager instanceof EntityManagerInterface) {
-            throw new HelperException(sprintf('No EntityManager found for class "%s".', $entity::class));
+            $message = sprintf('No EntityManager found for class "%s".', $entity::class);
+
+            throw new HelperException($message);
         }
         $manager->refresh($entity);
     }
@@ -70,7 +76,9 @@ final readonly class DoctrineHelper
     {
         $manager = $this->registry->getManagerForClass($entity::class);
         if (!$manager instanceof EntityManagerInterface) {
-            throw new HelperException(sprintf('No EntityManager found for class "%s".', $entity::class));
+            $message = sprintf('No EntityManager found for class "%s".', $entity::class);
+
+            throw new HelperException($message);
         }
         $manager->detach($entity);
     }

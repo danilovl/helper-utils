@@ -17,7 +17,9 @@ final class TimerHelper
     public function stop(string $name): float
     {
         if (!isset($this->timers[$name])) {
-            throw new HelperException(sprintf('Timer "%s" was not started.', $name));
+            $message = sprintf('Timer "%s" was not started.', $name);
+
+            throw new HelperException($message);
         }
         $duration = (microtime(true) - $this->timers[$name]) * 1_000;
         unset($this->timers[$name]);

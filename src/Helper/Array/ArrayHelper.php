@@ -13,7 +13,9 @@ final class ArrayHelper
      */
     public static function only(array $array, array $keys): array
     {
-        return array_intersect_key($array, array_flip($keys));
+        $flipped = array_flip($keys);
+
+        return array_intersect_key($array, $flipped);
     }
 
     /**
@@ -23,7 +25,9 @@ final class ArrayHelper
      */
     public static function except(array $array, array $keys): array
     {
-        return array_diff_key($array, array_flip($keys));
+        $flipped = array_flip($keys);
+
+        return array_diff_key($array, $flipped);
     }
 
     /**
@@ -55,7 +59,8 @@ final class ArrayHelper
         $result = [];
         foreach ($array as $item) {
             if (is_array($item) && $depth > 0) {
-                foreach (self::flatten($item, $depth - 1) as $subItem) {
+                $subItems = self::flatten($item, $depth - 1);
+                foreach ($subItems as $subItem) {
                     $result[] = $subItem;
                 }
             } else {
@@ -285,7 +290,9 @@ final class ArrayHelper
      */
     public static function unique(array $array): array
     {
-        return array_values(array_unique($array, SORT_REGULAR));
+        $unique = array_unique($array, SORT_REGULAR);
+
+        return array_values($unique);
     }
 
     /**

@@ -90,7 +90,9 @@ final class VersionHelper
         }
 
         if (!ctype_digit($parts[$index])) {
-            throw new HelperException(sprintf('Invalid version part "%s" in "%s".', $parts[$index], $version));
+            $message = sprintf('Invalid version part "%s" in "%s".', $parts[$index], $version);
+
+            throw new HelperException($message);
         }
 
         return (int) $parts[$index];

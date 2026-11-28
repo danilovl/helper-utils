@@ -50,7 +50,8 @@ final class DatePeriodHelper
         DateTimeImmutable $start2,
         DateTimeImmutable $end2
     ): ?array {
-        if (!self::intersect($start1, $end1, $start2, $end2)) {
+        $intersect = self::intersect($start1, $end1, $start2, $end2);
+        if (!$intersect) {
             return null;
         }
 

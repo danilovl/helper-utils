@@ -28,8 +28,9 @@ final class FileHelper
 
         if ($content !== null && file_put_contents($path, $content) === false) {
             @unlink($path);
+            $message = sprintf('Failed to write content to "%s".', $path);
 
-            throw new HelperException(sprintf('Failed to write content to "%s".', $path));
+            throw new HelperException($message);
         }
 
         return $path;
@@ -52,7 +53,9 @@ final class FileHelper
     public static function copyDirectory(string $source, string $destination): void
     {
         if (!is_dir($source)) {
-            throw new HelperException(sprintf('Source directory "%s" does not exist.', $source));
+            $message = sprintf('Source directory "%s" does not exist.', $source);
+
+            throw new HelperException($message);
         }
 
         (new Filesystem)->mirror($source, $destination);
@@ -118,10 +121,13 @@ final class FileHelper
     {
         $size = mb_trim($size);
         if (!preg_match('~^([\d.]+)\s*([KMGTP]?B?)$~i', $size, $matches)) {
-            throw new InvalidArgumentException(sprintf('Invalid size format: "%s".', $size));
+            $message = sprintf('Invalid size format: "%s".', $size);
+
+            throw new InvalidArgumentException($message);
         }
         $value = (float) $matches[1];
         $unit = mb_strtoupper($matches[2]);
+        $message = sprintf('Unknown size unit: "%s".', $unit);
         $multiplier = match ($unit) {
             '', 'B' => 1,
             'K', 'KB' => 1_024,
@@ -129,7 +135,7 @@ final class FileHelper
             'G', 'GB' => 1_024 ** 3,
             'T', 'TB' => 1_024 ** 4,
             'P', 'PB' => 1_024 ** 5,
-            default => throw new InvalidArgumentException(sprintf('Unknown size unit: "%s".', $unit)),
+            default => throw new InvalidArgumentException($message),
         };
 
         return (int) ($value * $multiplier);
@@ -150,12 +156,16 @@ final class FileHelper
     public static function fileHash(string $path, string $algorithm = 'sha256'): string
     {
         if (!is_file($path)) {
-            throw new HelperException(sprintf('File "%s" does not exist.', $path));
+            $message = sprintf('File "%s" does not exist.', $path);
+
+            throw new HelperException($message);
         }
 
         $hash = @hash_file($algorithm, $path);
         if ($hash === false) {
-            throw new HelperException(sprintf('Failed to hash file "%s".', $path));
+            $message = sprintf('Failed to hash file "%s".', $path);
+
+            throw new HelperException($message);
         }
 
         return $hash;

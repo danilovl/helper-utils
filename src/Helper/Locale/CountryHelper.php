@@ -127,7 +127,9 @@ final class CountryHelper
 
     public static function getCallingCode(string $alpha2): ?string
     {
-        return self::CALLING_CODES[mb_strtoupper($alpha2)] ?? null;
+        $mbStrtoupper = mb_strtoupper($alpha2);
+
+        return self::CALLING_CODES[$mbStrtoupper] ?? null;
     }
 
     public static function isValid(string $alpha2): bool

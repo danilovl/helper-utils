@@ -42,12 +42,18 @@ final class UrlHelper
         }
 
         $multiPartTlds = ['co.uk', 'com.au', 'co.jp', 'com.br', 'co.nz', 'co.za', 'org.uk', 'gov.uk', 'ac.uk'];
-        $lastTwo = $parts[$count - 2] . '.' . $parts[$count - 1];
+        $index = $count - 2;
+        $lastIndex = $count - 1;
+        $lastTwo = $parts[$index] . '.' . $parts[$lastIndex];
         if (in_array($lastTwo, $multiPartTlds, true)) {
-            return $parts[$count - 3] . '.' . $lastTwo;
-        }
+            $index = $count - 3;
 
-        return $parts[$count - 2] . '.' . $parts[$count - 1];
+            return $parts[$index] . '.' . $lastTwo;
+        }
+        $index = $count - 2;
+        $lastIndex = $count - 1;
+
+        return $parts[$index] . '.' . $parts[$lastIndex];
     }
 
     public static function getScheme(string $url): ?string
@@ -118,7 +124,8 @@ final class UrlHelper
 
     public static function makeAbsolute(string $url, string $baseUrl): string
     {
-        if (self::isAbsolute($url)) {
+        $isAbsolute = self::isAbsolute($url);
+        if ($isAbsolute) {
             return $url;
         }
 

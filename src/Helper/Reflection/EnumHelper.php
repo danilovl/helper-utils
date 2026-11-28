@@ -76,10 +76,13 @@ final class EnumHelper
         self::assertEnum($enum);
         $cases = $enum::cases();
         if ($cases === []) {
-            throw new HelperException(sprintf('Enum "%s" has no cases.', $enum));
-        }
+            $message = sprintf('Enum "%s" has no cases.', $enum);
 
-        return $cases[random_int(0, count($cases) - 1)];
+            throw new HelperException($message);
+        }
+        $randomInt = random_int(0, count($cases) - 1);
+
+        return $cases[$randomInt];
     }
 
     /**
@@ -103,7 +106,9 @@ final class EnumHelper
     private static function assertEnum(string $enum): void
     {
         if (!enum_exists($enum)) {
-            throw new HelperException(sprintf('"%s" is not an enum.', $enum));
+            $message = sprintf('"%s" is not an enum.', $enum);
+
+            throw new HelperException($message);
         }
     }
 
@@ -111,7 +116,9 @@ final class EnumHelper
     {
         self::assertEnum($enum);
         if (!is_subclass_of($enum, BackedEnum::class)) {
-            throw new HelperException(sprintf('"%s" is not a backed enum.', $enum));
+            $message = sprintf('"%s" is not a backed enum.', $enum);
+
+            throw new HelperException($message);
         }
     }
 }

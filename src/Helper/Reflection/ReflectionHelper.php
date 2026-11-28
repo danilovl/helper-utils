@@ -63,7 +63,8 @@ final class ReflectionHelper
         $reflection = self::getReflection($object);
         $result = [];
         foreach ($reflection->getProperties() as $property) {
-            $result[$property->getName()] = $property->getValue($object);
+            $name = $property->getName();
+            $result[$name] = $property->getValue($object);
         }
 
         return $result;
@@ -79,7 +80,9 @@ final class ReflectionHelper
         try {
             $methodRef = $reflection->getMethod($method);
         } catch (ReflectionException $e) {
-            throw new HelperException(sprintf('Method "%s" does not exist on %s.', $method, $reflection->getName()), 0, $e);
+            $message = sprintf('Method "%s" does not exist on %s.', $method, $reflection->getName());
+
+            throw new HelperException($message, 0, $e);
         }
 
         return $methodRef->invokeArgs($object, $args);
@@ -152,14 +155,16 @@ final class ReflectionHelper
         // Walk up the inheritance chain to find private/protected props
         $current = $reflection;
         while ($current !== false) {
-            if ($current->hasProperty($property)) {
+            $hasProperty = $current->hasProperty($property);
+            if ($hasProperty) {
                 $prop = $current->getProperty($property);
 
                 return self::$propertyCache[$key] = $prop;
             }
             $current = $current->getParentClass();
         }
+        $message = sprintf('Property "%s" does not exist on %s.', $property, $reflection->getName());
 
-        throw new HelperException(sprintf('Property "%s" does not exist on %s.', $property, $reflection->getName()));
+        throw new HelperException($message);
     }
 }

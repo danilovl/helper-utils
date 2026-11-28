@@ -126,7 +126,8 @@ final class ArrayHelperTest extends TestCase
     {
         $array = ['a' => 1, 'b' => 2, 'c' => 3];
         $result = ArrayHelper::shuffle($array);
-        self::assertSame([1, 2, 3], array_values(array_intersect([1, 2, 3], $result)));
+        $intersection = array_intersect([1, 2, 3], $result);
+        self::assertSame([1, 2, 3], array_values($intersection));
         self::assertCount(3, $result);
     }
 

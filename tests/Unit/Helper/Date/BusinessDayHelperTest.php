@@ -62,7 +62,8 @@ final class BusinessDayHelperTest extends TestCase
     public function testNextBusinessDay(): void
     {
         $friday = new DateTimeImmutable('2026-04-24');
-        self::assertSame('2026-04-27', BusinessDayHelper::nextBusinessDay($friday)->format('Y-m-d'));
+        $nextBusinessDay = BusinessDayHelper::nextBusinessDay($friday)->format('Y-m-d');
+        self::assertSame('2026-04-27', $nextBusinessDay);
     }
 
     public function testBusinessDaysBetween(): void

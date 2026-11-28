@@ -144,12 +144,15 @@ final class AttributeHelper
     public static function findClassesWithAttribute(string $attributeClass, string $directory): array
     {
         if (!is_dir($directory)) {
-            throw new HelperException(sprintf('Directory "%s" does not exist.', $directory));
+            $message = sprintf('Directory "%s" does not exist.', $directory);
+
+            throw new HelperException($message);
         }
 
         $found = [];
+        $recursiveDirectoryIterator = new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS);
         $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)
+            $recursiveDirectoryIterator
         );
 
         foreach ($iterator as $file) {
@@ -173,8 +176,9 @@ final class AttributeHelper
                     if (!class_exists($fqcn)) {
                         continue;
                     }
+                    $hasAttribute = self::hasAttribute($fqcn, $attributeClass);
                     /** @var class-string $fqcn */
-                    if (self::hasAttribute($fqcn, $attributeClass)) {
+                    if ($hasAttribute) {
                         $found[] = $fqcn;
                     }
                 }
