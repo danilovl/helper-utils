@@ -79,8 +79,11 @@ final class AttributeHelper
      * @param class-string<T> $attributeClass
      * @return T|null
      */
-    public static function getMethodAttribute(object|string $classOrObject, string $method, string $attributeClass): ?object
-    {
+    public static function getMethodAttribute(
+        object|string $classOrObject,
+        string $method,
+        string $attributeClass
+    ): ?object {
         try {
             $attributes = self::getReflection($classOrObject)
                 ->getMethod($method)
@@ -105,8 +108,11 @@ final class AttributeHelper
      * @param class-string<T> $attributeClass
      * @return T|null
      */
-    public static function getPropertyAttribute(object|string $classOrObject, string $property, string $attributeClass): ?object
-    {
+    public static function getPropertyAttribute(
+        object|string $classOrObject,
+        string $property,
+        string $attributeClass
+    ): ?object {
         try {
             $attributes = self::getReflection($classOrObject)->getProperty($property)
                 ->getAttributes($attributeClass, ReflectionAttribute::IS_INSTANCEOF);
@@ -166,13 +172,15 @@ final class AttributeHelper
             }
 
             $namespace = '';
+
             if (preg_match('~^namespace\s+([^;]+);~m', $contents, $m)) {
                 $namespace = mb_trim($m[1]);
             }
 
             if (preg_match_all('~^(?:final\s+|abstract\s+)?class\s+(\w+)~m', $contents, $matches)) {
                 foreach ($matches[1] as $className) {
-                    $fqcn = mb_ltrim($namespace . '\\' . $className, '\\');
+                    $qualifiedName = $namespace . '\\' . $className;
+                    $fqcn = mb_ltrim($qualifiedName, '\\');
                     if (!class_exists($fqcn)) {
                         continue;
                     }

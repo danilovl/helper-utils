@@ -80,6 +80,7 @@ final class ArrayHelper
         $result = [];
         foreach ($array as $key => $value) {
             $newKey = $prefix === '' ? (string) $key : $prefix . '.' . $key;
+
             if (is_array($value) && $value !== []) {
                 $result = array_merge($result, self::flattenWithDots($value, $newKey));
             } else {
@@ -201,6 +202,7 @@ final class ArrayHelper
 
                 continue;
             }
+
             if (is_array($value) && is_array($b[$key])) {
                 $diff = self::recursiveDiff($value, $b[$key]);
                 if ($diff !== []) {

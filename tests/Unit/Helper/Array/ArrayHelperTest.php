@@ -37,14 +37,27 @@ final class ArrayHelperTest extends TestCase
 
     public function testFlatten(): void
     {
-        $result = ArrayHelper::flatten([1, [2, [3, [4]]]]);
+        $input = [
+            1,
+            [2, [3, [4]]]
+        ];
+        $result = ArrayHelper::flatten($input);
         self::assertSame([1, 2, 3, 4], $result);
     }
 
     public function testFlattenWithDepth(): void
     {
-        $result = ArrayHelper::flatten([1, [2, [3, [4]]]], 1);
-        self::assertSame([1, 2, [3, [4]]], $result);
+        $input = [
+            1,
+            [2, [3, [4]]]
+        ];
+        $result = ArrayHelper::flatten($input, 1);
+        $expected = [
+            1,
+            2,
+            [3, [4]]
+        ];
+        self::assertSame($expected, $result);
     }
 
     public function testFlattenWithDots(): void

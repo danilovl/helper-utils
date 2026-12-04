@@ -115,6 +115,7 @@ final class EnumHelper
     private static function assertBackedEnum(string $enum): void
     {
         self::assertEnum($enum);
+
         if (!is_subclass_of($enum, BackedEnum::class)) {
             $message = sprintf('"%s" is not a backed enum.', $enum);
 

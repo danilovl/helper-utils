@@ -50,14 +50,16 @@ final class FileHelperTest extends TestCase
     {
         $path = $this->tmpDir . '/sub';
         mkdir($path);
-        file_put_contents($path . '/file.txt', 'content');
+        $filePath = $path . '/file.txt';
+        file_put_contents($filePath, 'content');
         FileHelper::deleteDirectory($path);
         self::assertDirectoryDoesNotExist($path);
     }
 
     public function testDeleteDirectoryNonExistent(): void
     {
-        FileHelper::deleteDirectory($this->tmpDir . '/nonexistent');
+        $path = $this->tmpDir . '/nonexistent';
+        FileHelper::deleteDirectory($path);
         $this->expectNotToPerformAssertions();
     }
 
@@ -66,10 +68,12 @@ final class FileHelperTest extends TestCase
         $src = $this->tmpDir . '/src';
         $dst = $this->tmpDir . '/dst';
         mkdir($src);
-        file_put_contents($src . '/file.txt', 'hello');
+        $srcFile = $src . '/file.txt';
+        $dstFile = $dst . '/file.txt';
+        file_put_contents($srcFile, 'hello');
         FileHelper::copyDirectory($src, $dst);
-        self::assertFileExists($dst . '/file.txt');
-        self::assertSame('hello', file_get_contents($dst . '/file.txt'));
+        self::assertFileExists($dstFile);
+        self::assertSame('hello', file_get_contents($dstFile));
     }
 
     public function testGetExtension(): void
@@ -94,11 +98,13 @@ final class FileHelperTest extends TestCase
 
     public function testGenerateUniqueFilename(): void
     {
-        file_put_contents($this->tmpDir . '/file.txt', '');
+        $filePath = $this->tmpDir . '/file.txt';
+        file_put_contents($filePath, '');
         $unique = FileHelper::generateUniqueFilename($this->tmpDir, 'file.txt');
         self::assertSame('file_1.txt', $unique);
 
-        file_put_contents($this->tmpDir . '/file_1.txt', '');
+        $secondFilePath = $this->tmpDir . '/file_1.txt';
+        file_put_contents($secondFilePath, '');
         $unique = FileHelper::generateUniqueFilename($this->tmpDir, 'file.txt');
         self::assertSame('file_2.txt', $unique);
     }

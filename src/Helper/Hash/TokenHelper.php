@@ -2,7 +2,10 @@
 
 namespace Danilovl\HelperUtils\Helper\Hash;
 
-use Symfony\Component\Uid\{Ulid, Uuid};
+use Symfony\Component\Uid\{
+    Ulid,
+    Uuid
+};
 use InvalidArgumentException;
 
 final class TokenHelper

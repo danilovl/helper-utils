@@ -158,6 +158,8 @@ final class HtmlHelper
 
         $pattern = '~(' . preg_quote($keyword, '~') . ')~iu';
 
-        return preg_replace($pattern, '<' . $tag . '>$1</' . $tag . '>', $text) ?? $text;
+        $replacement = '<' . $tag . '>$1</' . $tag . '>';
+
+        return preg_replace($pattern, $replacement, $text) ?? $text;
     }
 }

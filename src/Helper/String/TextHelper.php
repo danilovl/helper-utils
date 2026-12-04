@@ -21,15 +21,21 @@ final class TextHelper
         return $cut . '…';
     }
 
-    public static function highlight(string $text, string $needle, string $before = '<mark>', string $after = '</mark>'): string
-    {
+    public static function highlight(
+        string $text,
+        string $needle,
+        string $before = '<mark>',
+        string $after = '</mark>'
+    ): string {
         if ($needle === '') {
             return $text;
         }
 
         $pattern = '~(' . preg_quote($needle, '~') . ')~iu';
 
-        return preg_replace($pattern, $before . '$1' . $after, $text) ?? $text;
+        $replacement = $before . '$1' . $after;
+
+        return preg_replace($pattern, $replacement, $text) ?? $text;
     }
 
     public static function lineCount(string $text): int
@@ -59,6 +65,7 @@ final class TextHelper
             if (mb_trim($line) === '') {
                 continue;
             }
+
             if (preg_match('~^( +)~', $line, $matches)) {
                 $len = mb_strlen($matches[1]);
                 if ($minIndent === null || $len < $minIndent) {

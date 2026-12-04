@@ -114,9 +114,11 @@ final class NumberHelper
         if ($value < 2) {
             return false;
         }
+
         if ($value < 4) {
             return true;
         }
+
         if ($value % 2 === 0) {
             return false;
         }

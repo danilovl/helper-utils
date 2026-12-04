@@ -2,7 +2,7 @@
 
 namespace Danilovl\HelperUtils\Helper\Form;
 
-use Symfony\Component\Form\{FormInterface};
+use Symfony\Component\Form\FormInterface;
 
 final class FormValidationMessageHelper
 {

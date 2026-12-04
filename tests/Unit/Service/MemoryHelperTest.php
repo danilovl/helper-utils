@@ -38,6 +38,7 @@ final class MemoryHelperTest extends TestCase
     public function testGetMemoryUsagePercentage(): void
     {
         $percentage = $this->helper->getMemoryUsagePercentage();
+
         if ($this->helper->getMemoryLimit() > 0) {
             self::assertGreaterThan(0, $percentage);
         } else {

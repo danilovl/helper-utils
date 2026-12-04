@@ -45,6 +45,7 @@ final class StringHelper
         if ($needle === '') {
             return true;
         }
+
         if ($caseInsensitive) {
             return mb_stripos($haystack, $needle) !== false;
         }
@@ -142,8 +143,12 @@ final class StringHelper
         return Uuid::v4()->toRfc4122();
     }
 
-    public static function mask(string $value, int $visibleStart = 4, int $visibleEnd = 4, string $maskChar = '*'): string
-    {
+    public static function mask(
+        string $value,
+        int $visibleStart = 4,
+        int $visibleEnd = 4,
+        string $maskChar = '*'
+    ): string {
         $length = mb_strlen($value);
         if ($length <= $visibleStart + $visibleEnd) {
             return str_repeat($maskChar, $length);

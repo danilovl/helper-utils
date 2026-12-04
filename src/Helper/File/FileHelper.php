@@ -8,8 +8,11 @@ use InvalidArgumentException;
 
 final class FileHelper
 {
-    public static function createTmpFile(?string $content = null, string $extension = '', string $prefix = 'tmp_'): string
-    {
+    public static function createTmpFile(
+        ?string $content = null,
+        string $extension = '',
+        string $prefix = 'tmp_'
+    ): string {
         $tmpDir = sys_get_temp_dir();
         $path = tempnam($tmpDir, $prefix);
         if ($path === false) {
@@ -94,8 +97,11 @@ final class FileHelper
 
         $candidate = $filename;
         $counter = 1;
-        while (file_exists($directory . DIRECTORY_SEPARATOR . $candidate)) {
+        $candidatePath = $directory . DIRECTORY_SEPARATOR . $candidate;
+
+        while (file_exists($candidatePath)) {
             $candidate = $base . '_' . $counter . $extPart;
+            $candidatePath = $directory . DIRECTORY_SEPARATOR . $candidate;
             $counter++;
         }
 

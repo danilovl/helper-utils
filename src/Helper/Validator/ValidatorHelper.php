@@ -68,6 +68,7 @@ final class ValidatorHelper
         if ($value === '' || mb_strlen($value) % 4 !== 0) {
             return false;
         }
+
         if (preg_match('~^[A-Za-z0-9+/]*={0,2}$~', $value) !== 1) {
             return false;
         }
@@ -92,8 +93,10 @@ final class ValidatorHelper
         $shouldDouble = false;
         for ($i = mb_strlen($digits) - 1; $i >= 0; $i--) {
             $n = (int) $digits[$i];
+
             if ($shouldDouble) {
                 $n *= 2;
+
                 if ($n > 9) {
                     $n -= 9;
                 }

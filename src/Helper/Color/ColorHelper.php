@@ -106,6 +106,7 @@ final class ColorHelper
         if (mb_strlen($hex) === 3) {
             $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
         }
+
         if (!preg_match('~^[a-f0-9]{6}$~', $hex)) {
             $message = sprintf('Invalid hex color "%s".', $hex);
 

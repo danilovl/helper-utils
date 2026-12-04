@@ -71,7 +71,11 @@ final class ArrayMapHelperTest extends TestCase
 
     public function testSumBy(): void
     {
-        $items = [['v' => 10], ['v' => 20], ['v' => 30]];
+        $items = [
+            ['v' => 10],
+            ['v' => 20],
+            ['v' => 30]
+        ];
         self::assertSame(60, ArrayMapHelper::sumBy($items, 'v'));
     }
 
@@ -83,13 +87,22 @@ final class ArrayMapHelperTest extends TestCase
 
     public function testAvgBy(): void
     {
-        self::assertSame(20.0, ArrayMapHelper::avgBy([['v' => 10], ['v' => 20], ['v' => 30]], 'v'));
+        $items = [
+            ['v' => 10],
+            ['v' => 20],
+            ['v' => 30]
+        ];
+        self::assertSame(20.0, ArrayMapHelper::avgBy($items, 'v'));
         self::assertSame(0.0, ArrayMapHelper::avgBy([], 'v'));
     }
 
     public function testMaxByMinBy(): void
     {
-        $items = [['v' => 5], ['v' => 100], ['v' => 1]];
+        $items = [
+            ['v' => 5],
+            ['v' => 100],
+            ['v' => 1]
+        ];
         /** @var array{v: int} $max */
         $max = ArrayMapHelper::maxBy($items, 'v');
         /** @var array{v: int} $min */
@@ -101,7 +114,12 @@ final class ArrayMapHelperTest extends TestCase
 
     public function testCountBy(): void
     {
-        $items = [['t' => 'a'], ['t' => 'b'], ['t' => 'a'], ['t' => 'a']];
+        $items = [
+            ['t' => 'a'],
+            ['t' => 'b'],
+            ['t' => 'a'],
+            ['t' => 'a']
+        ];
         self::assertSame(['a' => 3, 'b' => 1], ArrayMapHelper::countBy($items, 't'));
     }
 }

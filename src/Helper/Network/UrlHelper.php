@@ -32,6 +32,7 @@ final class UrlHelper
         if ($host === null) {
             return null;
         }
+
         if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
             return $host;
         }
@@ -84,6 +85,7 @@ final class UrlHelper
         }
 
         $query = [];
+
         if (isset($parts['query'])) {
             parse_str($parts['query'], $query);
         }
@@ -102,6 +104,7 @@ final class UrlHelper
         parse_str($parts['query'], $query);
         unset($query[$param]);
         $parts['query'] = http_build_query($query);
+
         if ($parts['query'] === '') {
             unset($parts['query']);
         }
@@ -134,6 +137,7 @@ final class UrlHelper
             return $url;
         }
         $base = $baseParts['scheme'] . '://' . $baseParts['host'];
+
         if (isset($baseParts['port'])) {
             $base .= ':' . $baseParts['port'];
         }
@@ -170,28 +174,36 @@ final class UrlHelper
     private static function buildUrlFromParts(array $parts): string
     {
         $url = '';
+
         if (isset($parts['scheme']) && is_string($parts['scheme'])) {
             $url .= $parts['scheme'] . '://';
         }
+
         if (isset($parts['user']) && is_string($parts['user'])) {
             $url .= $parts['user'];
+
             if (isset($parts['pass']) && is_string($parts['pass'])) {
                 $url .= ':' . $parts['pass'];
             }
             $url .= '@';
         }
+
         if (isset($parts['host']) && is_string($parts['host'])) {
             $url .= $parts['host'];
         }
+
         if (isset($parts['port']) && (is_int($parts['port']) || is_string($parts['port']))) {
             $url .= ':' . $parts['port'];
         }
+
         if (isset($parts['path']) && is_string($parts['path'])) {
             $url .= $parts['path'];
         }
+
         if (isset($parts['query']) && is_string($parts['query']) && $parts['query'] !== '') {
             $url .= '?' . $parts['query'];
         }
+
         if (isset($parts['fragment']) && is_string($parts['fragment'])) {
             $url .= '#' . $parts['fragment'];
         }

@@ -64,7 +64,8 @@ final class MoneyHelper
     public static function getCurrencySymbol(string $currency, string $locale = 'en'): string
     {
         if (class_exists(NumberFormatter::class)) {
-            $formatter = new NumberFormatter($locale . '@currency=' . mb_strtoupper($currency), NumberFormatter::CURRENCY);
+            $formatterLocale = $locale . '@currency=' . mb_strtoupper($currency);
+            $formatter = new NumberFormatter($formatterLocale, NumberFormatter::CURRENCY);
             $symbol = $formatter->getSymbol(NumberFormatter::CURRENCY_SYMBOL);
             if (is_string($symbol) && $symbol !== '') {
                 return $symbol;

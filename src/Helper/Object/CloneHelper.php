@@ -27,7 +27,9 @@ final class CloneHelper
         try {
             $serialized = serialize($object);
         } catch (Throwable $e) {
-            throw new HelperException('Cannot deep-clone object: ' . $e->getMessage(), 0, $e);
+            $message = 'Cannot deep-clone object: ' . $e->getMessage();
+
+            throw new HelperException($message, 0, $e);
         }
 
         /** @var T $clone */

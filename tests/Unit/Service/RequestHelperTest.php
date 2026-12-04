@@ -4,7 +4,10 @@ namespace Danilovl\HelperUtils\Tests\Unit\Service;
 
 use Danilovl\HelperUtils\Service\RequestHelper;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\{Request, RequestStack};
+use Symfony\Component\HttpFoundation\{
+    Request,
+    RequestStack
+};
 
 /**
  * Uses real Request objects: since Symfony 8.2 "headers" and "attributes" are property hooks, so a Request mock ignores them.

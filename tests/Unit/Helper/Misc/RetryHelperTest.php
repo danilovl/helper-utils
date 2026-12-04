@@ -20,6 +20,7 @@ final class RetryHelperTest extends TestCase
         $attempts = 0;
         $result = RetryHelper::retry(static function () use (&$attempts): string {
             $attempts++;
+
             if ($attempts < 3) {
                 throw new RuntimeException('fail');
             }

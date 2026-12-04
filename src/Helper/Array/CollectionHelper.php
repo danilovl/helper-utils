@@ -31,6 +31,7 @@ final class CollectionHelper
                     break;
                 }
             }
+
             if (!$found) {
                 $current->removeElement($item);
             }
@@ -45,6 +46,7 @@ final class CollectionHelper
                     break;
                 }
             }
+
             if (!$found) {
                 $current->add($desiredItem);
             }

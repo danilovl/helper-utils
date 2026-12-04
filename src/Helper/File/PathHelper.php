@@ -11,6 +11,7 @@ final class PathHelper
         $cleaned = [];
         foreach ($segments as $i => $segment) {
             $segment = str_replace('\\', '/', $segment);
+
             if ($i === 0) {
                 $cleaned[] = mb_rtrim($segment, '/');
             } else {

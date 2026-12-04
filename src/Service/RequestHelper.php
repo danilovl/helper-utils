@@ -2,7 +2,10 @@
 
 namespace Danilovl\HelperUtils\Service;
 
-use Symfony\Component\HttpFoundation\{Request, RequestStack};
+use Symfony\Component\HttpFoundation\{
+    Request,
+    RequestStack
+};
 
 final readonly class RequestHelper
 {

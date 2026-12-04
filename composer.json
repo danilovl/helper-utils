@@ -52,7 +52,7 @@
         "symfony/uid": "^8.0",
         "symfony/clock": "^8.0",
         "symfony/property-access": "^8.0",
-        "danilovl/phpstan-rules": "^0.0.3"
+        "danilovl/phpstan-rules": "^0.0.5"
     },
     "scripts": {
         "tests": "vendor/bin/phpunit tests",

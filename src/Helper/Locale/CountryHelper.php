@@ -75,7 +75,8 @@ final class CountryHelper
         }
 
         if (class_exists(Locale::class)) {
-            $name = Locale::getDisplayRegion('-' . $alpha2, $locale);
+            $regionLocale = '-' . $alpha2;
+            $name = Locale::getDisplayRegion($regionLocale, $locale);
             if ($name !== '' && $name !== $alpha2) {
                 return $name;
             }
@@ -135,6 +136,7 @@ final class CountryHelper
     public static function isValid(string $alpha2): bool
     {
         $alpha2 = mb_strtoupper($alpha2);
+
         if (class_exists(Countries::class)) {
             return Countries::exists($alpha2);
         }
